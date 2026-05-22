@@ -1,0 +1,27 @@
+services:
+  postgres:
+    container_name: university_postgres
+    image: postgres
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=university_db
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - 5434:5432
+
+  pgadmin:
+    container_name: university_pgadmin
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: root@mail.loc
+      PGADMIN_DEFAULT_PASSWORD: root
+    ports:
+      - 5050:80
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  pgadmin_data:
